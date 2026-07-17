@@ -1,0 +1,13 @@
+diff --git a/index.js b/index.js
+index 3550d29d..c83aaf7e 100644
+--- a/index.js
++++ b/index.js
+@@ -53,7 +53,7 @@ function getQueriesAndMutations(definitions) {
+ function determineDepth(node, fragments, depthSoFar, maxDepth, context, operationName, options) {
+   if (depthSoFar > maxDepth) {
+     return context.reportError(
+-      new GraphQLError(`'${operationName}' exceeds maximum operation depth of ${maxDepth}`, [ node ])
++      new GraphQLError(`'${operationName}' exceeds maximum operation depth of ${maxDepth}`, { nodes: [node] })
+     )
+   }
+ 

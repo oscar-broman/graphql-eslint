@@ -1,8 +1,8 @@
 {
-  "name": "@graphql-eslint/eslint-plugin",
-  "version": "4.4.0",
+  "name": "graphql-eslint-plugin-eslint10",
+  "version": "4.4.1",
   "type": "module",
-  "description": "GraphQL plugin for ESLint",
+  "description": "GraphQL plugin for ESLint 10 (temporary fork)",
   "repository": "https://github.com/dimaMachina/graphql-eslint",
   "author": "Dotan Simha <dotansimha@gmail.com>",
   "license": "MIT",
@@ -47,7 +47,7 @@
   "peerDependencies": {
     "@apollo/subgraph": "^2",
     "eslint": ">=8.44.0",
-    "graphql": "^16",
+    "graphql": "^17",
     "json-schema-to-ts": "^3"
   },
   "peerDependenciesMeta": {
@@ -77,7 +77,7 @@
     "@types/graphql-depth-limit": "1.1.6",
     "@types/json-schema": "7.0.15",
     "@types/lodash.lowercase": "4.3.9",
-    "graphql": "16.10.0",
+    "graphql": "17.0.2",
     "json-schema-to-ts": "3.1.1",
     "vite-tsconfig-paths": "^5.0.0"
   },

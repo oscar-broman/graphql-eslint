@@ -2,3 +2,21 @@ packages:
   - packages/*
   - examples/*
   - website
+
+overrides:
+  # Published as graphql-eslint-plugin-eslint10, imported under the upstream name.
+  '@graphql-eslint/eslint-plugin': 'workspace:graphql-eslint-plugin-eslint10@*'
+  eslint: 10.6.0
+  graphql: 17.0.2
+  esbuild: 0.25.0
+  '@eslint/plugin-kit': 0.3.4
+  cookie: 0.7.0
+  glob: 11.1.0
+  # ESLint 10 needs scopeManager.addGlobals(), added in eslint-scope 9.
+  eslint-scope: 9.1.2
+
+patchedDependencies:
+  eslint: patches/eslint.patch
+  json-schema-to-markdown@1.1.1: patches/json-schema-to-markdown@1.1.1.patch
+  graphql-depth-limit@1.1.0: patches/graphql-depth-limit.patch
+  '@graphql-tools/merge@9.1.1': patches/@graphql-tools__merge.patch

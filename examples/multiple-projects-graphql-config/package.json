@@ -8,10 +8,10 @@
     "lint": "eslint --cache ."
   },
   "dependencies": {
-    "graphql": "16.10.0"
+    "graphql": "17.0.2"
   },
   "devDependencies": {
     "@graphql-eslint/eslint-plugin": "workspace:*",
-    "eslint": "9.22.0"
+    "eslint": "10.6.0"
   }
 }
