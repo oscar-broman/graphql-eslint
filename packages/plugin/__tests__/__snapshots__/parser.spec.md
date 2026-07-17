@@ -35,9 +35,9 @@ exports[`Parser > parseForESLint() should return ast and tokens 1`] = `
             typeInfo: [Function],
             value: generic query placeholder,
           },
-          directives: [],
-          fields: [],
-          interfaces: [],
+          directives: undefined,
+          fields: undefined,
+          interfaces: undefined,
           kind: ObjectTypeDefinition,
           leadingComments: [
             {
@@ -214,12 +214,12 @@ exports[`Parser > should allow to pass inline schema string as input 1`] = `
       definitions: [
         {
           description: undefined,
-          directives: [],
+          directives: undefined,
           fields: [
             {
-              arguments: [],
+              arguments: undefined,
               description: undefined,
-              directives: [],
+              directives: undefined,
               gqlType: {
                 kind: NamedType,
                 leadingComments: [],
@@ -326,7 +326,7 @@ exports[`Parser > should allow to pass inline schema string as input 1`] = `
               typeInfo: [Function],
             },
           ],
-          interfaces: [],
+          interfaces: undefined,
           kind: ObjectTypeDefinition,
           leadingComments: [],
           loc: {

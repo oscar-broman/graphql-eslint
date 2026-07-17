@@ -1,8 +1,5 @@
-import path from 'node:path';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
-
-const GRAPHQL_PATH = path.join(__dirname, 'node_modules', 'graphql');
 
 export default defineConfig({
   test: {
@@ -15,17 +12,11 @@ export default defineConfig({
       return testPath.replace('__tests__/', '__tests__/__snapshots__/').replace(/\.ts$/, '.md');
     },
     setupFiles: ['./serializer.ts'],
-    alias: {
-      // fixes Duplicate "graphql" modules cannot be used at the same time since different
-      'graphql/validation/index.js': path.join(GRAPHQL_PATH, 'validation', 'index.js'),
-      'graphql/validation/validate.js': path.join(GRAPHQL_PATH, 'validation', 'validate.js'),
-      'graphql/utilities/valueFromASTUntyped.js': path.join(
-        GRAPHQL_PATH,
-        'utilities',
-        'valueFromASTUntyped.js',
-      ),
-      graphql: path.join(GRAPHQL_PATH, 'index.js'),
-    },
+  },
+  resolve: {
+    // graphql 17 brands schemas with a per-module Symbol, so duplicate copies
+    // break instanceof/isSchema. Keep one instance.
+    dedupe: ['graphql'],
   },
   plugins: [tsconfigPaths()],
 });

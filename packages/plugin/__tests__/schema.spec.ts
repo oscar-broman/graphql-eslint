@@ -57,7 +57,11 @@ describe('schema', async () => {
       // Import `TestGraphQLServer` and run it in this file will don't work
       // because `@graphql-tools/url-loader` under the hood uses `sync-fetch` package that uses
       // `child_process.execFileSync` that block Node.js event loop
-      local = spawn(tsxCommand, [serverPath]);
+      // Silence tsx deprecation warnings (e.g. DEP0205) that would otherwise
+      // reach the stderr handler below and reject the promise.
+      local = spawn(tsxCommand, [serverPath], {
+        env: { ...process.env, NODE_NO_WARNINGS: '1' },
+      });
       local.stdout.on('data', chunk => {
         url = chunk.toString().trimEnd();
         resolve();

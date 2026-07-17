@@ -1,4 +1,4 @@
-import { FlatESLint } from 'eslint/use-at-your-own-risk';
+import { ESLint } from 'eslint';
 import { configs, parser, rules } from '@graphql-eslint/eslint-plugin';
 import { ParserOptionsForTests } from './test-utils.js';
 
@@ -6,7 +6,7 @@ export function getESLintWithConfig(
   config: Record<string, any>,
   graphQLConfig?: ParserOptionsForTests['graphQLConfig'],
 ) {
-  return new FlatESLint({
+  return new ESLint({
     overrideConfigFile: true,
     overrideConfig: [
       {
