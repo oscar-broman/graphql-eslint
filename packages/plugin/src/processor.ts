@@ -22,7 +22,7 @@ let onDiskConfigLoaded = false;
 
 const RELEVANT_KEYWORDS = ['gql', 'graphql', 'GraphQL'] as const;
 
-export const processor = {
+export const processor: Linter.Processor<Block | string> = {
   meta: {
     name: '@graphql-eslint/processor',
     version,
@@ -128,4 +128,4 @@ export const processor = {
     // sort eslint/graphql-eslint messages by line/column
     return result.sort((a, b) => a.line - b.line || a.column - b.column);
   },
-} satisfies Linter.Processor<Block | string>;
+};
